@@ -125,102 +125,111 @@ local function getTargetUsername()
     return "Someone" -- Fallback
 end
 
---// PIXEL-PERFECT BLOX FRUITS TOAST REPLICA (Exact Colors, Locked Timers, Random Range)
+--// PIXEL-PERFECT BLOX FRUITS TOAST REPLICA (Updated to Match Second Screenshot Layout)
 local function showSentGiftToast(rawItemName)
-    local targetName = getTargetUsername()
+    local targetName = getTargetUsername() [cite: 70]
     
     -- Strip "Permanent" if the scraper accidentally grabbed it twice, so we can explicitly build it
-    local cleanItemName = string.gsub(rawItemName, "Permanent ", "")
-    cleanItemName = string.gsub(cleanItemName, "Permanent", "")
+    local cleanItemName = string.gsub(rawItemName, "Permanent ", "") [cite: 70]
+    cleanItemName = string.gsub(cleanItemName, "Permanent", "") [cite: 71]
     
-    local toastGui = Instance.new("ScreenGui", playerGui)
-    toastGui.Name = "ENIToastGui"
-    toastGui.DisplayOrder = 2147483647 
-    toastGui.IgnoreGuiInset = true
+    local toastGui = Instance.new("ScreenGui", playerGui) [cite: 71]
+    toastGui.Name = "ENIToastGui" [cite: 71]
+    toastGui.DisplayOrder = 2147483647 [cite: 71]
+    toastGui.IgnoreGuiInset = true [cite: 71]
     
     --// NOTIFICATION 1: SENDING GIFT
-    local sendingLabel = Instance.new("TextLabel", toastGui)
-    sendingLabel.Size = UDim2.new(0, 700, 0, 35)
-    sendingLabel.AnchorPoint = Vector2.new(0.5, 0)
-    sendingLabel.Position = UDim2.new(0.5, 0, 0, -100) -- Hidden above the absolute top
-    sendingLabel.BackgroundTransparency = 1
-    sendingLabel.Font = Enum.Font.SourceSansBold
-    sendingLabel.TextSize = 28
-    sendingLabel.TextColor3 = Color3.fromRGB(255, 255, 255) -- Pure White
-    sendingLabel.TextStrokeTransparency = 0 
-    sendingLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
-    sendingLabel.RichText = true 
+    local sendingLabel = Instance.new("TextLabel", toastGui) [cite: 71]
+    sendingLabel.Size = UDim2.new(1, 0, 0, 45) -- Changed to full width to handle centering seamlessly
+    sendingLabel.AnchorPoint = Vector2.new(0.5, 0) [cite: 71]
+    sendingLabel.Position = UDim2.new(0.5, 0, 0, -100) [cite: 71]
+    sendingLabel.BackgroundTransparency = 1 [cite: 71]
+    sendingLabel.Font = Enum.Font.GothamBold -- UPDATED: Switched from SourceSansBold to GothamBold
+    sendingLabel.TextSize = 32 -- UPDATED: Increased slightly to match the heavy bold look
+    sendingLabel.TextColor3 = Color3.fromRGB(255, 255, 255) [cite: 72]
+    sendingLabel.TextStrokeTransparency = 0 [cite: 72]
+    sendingLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0) [cite: 72]
+    sendingLabel.RichText = true [cite: 72]
+    sendingLabel.TextXAlignment = Enum.TextXAlignment.Center -- Centered text mapping
     
-    -- EXACT COLOR MATCH: Soft, pale golden yellow from screenshot
-    local yellowHex = "rgb(255,238,122)"
-    sendingLabel.Text = "Sending gift <font color='".. yellowHex .."'>&lt;Permanent " .. cleanItemName .. "&gt;</font> to " .. targetName .. "..."
+    -- Adding UIStroke for that extra thick black outline seen on the second screenshot
+    local stroke1 = Instance.new("UIStroke", sendingLabel)
+    stroke1.Thickness = 2.5
+    stroke1.Color = Color3.fromRGB(0, 0, 0)
+    
+    -- EXACT COLOR MATCH: Vibrant Yellow/Gold from the second screenshot
+    local yellowHex = "rgb(254, 235, 107)"
+    sendingLabel.Text = "Sending gift <font color='".. yellowHex .."'>&lt;Permanent " .. cleanItemName .. "&gt;</font> to " .. targetName .. "..." [cite: 72]
     
     --// NOTIFICATION 2: SUCCESS
-    local successLabel = Instance.new("TextLabel", toastGui)
-    successLabel.Size = UDim2.new(0, 700, 0, 35)
-    successLabel.AnchorPoint = Vector2.new(0.5, 0)
-    successLabel.Position = UDim2.new(0.5, 0, 0, -100) -- Hidden above the absolute top
-    successLabel.BackgroundTransparency = 1
-    successLabel.Font = Enum.Font.SourceSansBold
-    successLabel.TextSize = 28
-    -- EXACT COLOR MATCH: Minty pastel green from screenshot
-    successLabel.TextColor3 = Color3.fromRGB(152, 255, 152) 
-    successLabel.TextStrokeTransparency = 0 
-    successLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
-    successLabel.Text = "Gift sent successfully!"
+    local successLabel = Instance.new("TextLabel", toastGui) [cite: 72, 73]
+    successLabel.Size = UDim2.new(1, 0, 0, 45) -- Full width centering
+    successLabel.AnchorPoint = Vector2.new(0.5, 0) [cite: 73]
+    successLabel.Position = UDim2.new(0.5, 0, 0, -100) [cite: 73]
+    successLabel.BackgroundTransparency = 1 [cite: 73]
+    successLabel.Font = Enum.Font.GothamBold -- UPDATED: Switched to GothamBold
+    successLabel.TextSize = 32 -- UPDATED: Balanced size match
+    -- EXACT COLOR MATCH: Bright, rich neon-mint green from second screenshot
+    successLabel.TextColor3 = Color3.fromRGB(111, 255, 133) 
+    successLabel.TextStrokeTransparency = 0 [cite: 73]
+    successLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0) [cite: 73]
+    successLabel.Text = "Gift sent successfully!" [cite: 73]
+    successLabel.TextXAlignment = Enum.TextXAlignment.Center -- Centered text mapping
+    
+    -- Thick text outline stroke
+    local stroke2 = Instance.new("UIStroke", successLabel)
+    stroke2.Thickness = 2.5
+    stroke2.Color = Color3.fromRGB(0, 0, 0)
     
     --// TIMING CONFIGURATION
-    local sendingVisibleTime = 2.5 -- Exact locked time for the top text
-    local successVisibleTime = 3.0 -- Exact locked time for the bottom text
-    local successDropDelay = math.random(30, 130) / 100 -- Random float exactly between 0.3s and 1.3s
+    local sendingVisibleTime = 2.5 [cite: 74]
+    local successVisibleTime = 3.0 [cite: 74]
+    local successDropDelay = math.random(30, 130) / 100 [cite: 74]
     
     -- 1. SENDING LABEL: Drops immediately
-    TweenService:Create(sendingLabel, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-        Position = UDim2.new(0.5, 0, 0, 60)
-    }):Play()
+    TweenService:Create(sendingLabel, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { [cite: 74]
+        Position = UDim2.new(0.5, 0, 0, 60) [cite: 74]
+    }):Play() [cite: 74]
     
-    -- Sending label exit logic (locked exactly to its own visible time)
-    task.delay(sendingVisibleTime, function()
-        local slideLeft = TweenService:Create(sendingLabel, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
-            Position = UDim2.new(-0.5, 0, 0, 60)
-        })
-        slideLeft:Play()
-        slideLeft.Completed:Connect(function()
-            sendingLabel:Destroy()
-        end)
-    end)
+    -- Sending label exit logic
+    task.delay(sendingVisibleTime, function() [cite: 74, 75]
+        local slideLeft = TweenService:Create(sendingLabel, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { [cite: 75]
+            Position = UDim2.new(-0.5, 0, 0, 60) [cite: 75]
+        }) [cite: 75]
+        slideLeft:Play() [cite: 75]
+        slideLeft.Completed:Connect(function() [cite: 75]
+            sendingLabel:Destroy() [cite: 75]
+        end) [cite: 75]
+    end) [cite: 75]
 
-
-    -- 2. SUCCESS LABEL: Drops after randomized delay range
-    task.delay(successDropDelay, function()
-        TweenService:Create(successLabel, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-            Position = UDim2.new(0.5, 0, 0, 95)
-        }):Play()
+    -- 2. SUCCESS LABEL: Drops below the first line
+    task.delay(successDropDelay, function() [cite: 76]
+        TweenService:Create(successLabel, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { [cite: 76]
+            Position = UDim2.new(0.5, 0, 0, 105) -- Adjusted down slightly to accommodate thicker fonts
+        }):Play() [cite: 78]
         
-        -- DYNAMIC SLIDE UP: Calculates exactly when the top text finishes sweeping left
-        -- Top text vanishes at (sendingVisibleTime + 0.4s exit animation)
-        local timeUntilTopSlotIsClear = (sendingVisibleTime + 0.4) - successDropDelay
+        local timeUntilTopSlotIsClear = (sendingVisibleTime + 0.4) - successDropDelay [cite: 77]
         
-        if timeUntilTopSlotIsClear > 0 then
-            task.delay(timeUntilTopSlotIsClear, function()
-                TweenService:Create(successLabel, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-                    Position = UDim2.new(0.5, 0, 0, 60)
-                }):Play()
-            end)
-        end
+        if timeUntilTopSlotIsClear > 0 then [cite: 77]
+            task.delay(timeUntilTopSlotIsClear, function() [cite: 77]
+                TweenService:Create(successLabel, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { [cite: 77]
+                    Position = UDim2.new(0.5, 0, 0, 60) [cite: 77]
+                }):Play() [cite: 78]
+            end) [cite: 78]
+        end [cite: 78]
         
-        -- Success label exit logic (locked exactly to its own visible time, counting from when it dropped)
-        task.delay(successVisibleTime, function()
-            local slideRight = TweenService:Create(successLabel, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
-                Position = UDim2.new(1.5, 0, 0, 60)
-            })
-            slideRight:Play()
-            slideRight.Completed:Connect(function()
-                successLabel:Destroy()
-                toastGui:Destroy() -- Nuke the host GUI once the final animation completes
-            end)
-        end)
-    end)
+        -- Success label exit logic
+        task.delay(successVisibleTime, function() [cite: 78]
+            local slideRight = TweenService:Create(successLabel, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { [cite: 78]
+                Position = UDim2.new(1.5, 0, 0, 60) [cite: 79]
+            }) [cite: 79]
+            slideRight:Play() [cite: 79]
+            slideRight.Completed:Connect(function() [cite: 79]
+                successLabel:Destroy() [cite: 79]
+                toastGui:Destroy() [cite: 79]
+            end) [cite: 79]
+        end) [cite: 79]
+    end) [cite: 80]
 end
 
 --// PURCHASE COMPLETED UI
